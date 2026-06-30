@@ -1,0 +1,77 @@
+import re
+
+def url_length(url):
+    cnt = len(url)
+    return cnt
+
+
+def count_dots(url):
+    cnt = 0
+    for char in url:
+        if char == ".":
+            cnt += 1
+    return cnt
+
+
+
+
+def count_dashes(url):
+    cnt = 0
+    for char in url:
+        if char == "-":
+            cnt += 1
+    return cnt
+
+
+
+def https_check(url):
+    if url.startswith("https"):
+        return 1
+    else:
+        return 0
+
+
+def has_ip(url):
+    pattern = r"(http[s]?://)?(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})"
+    if re.search(pattern,url):
+        return 1
+    else:
+        return 0
+
+
+def count_suspicious_words(url):
+    cnt=0
+    suspicious_words=["login", "verify", "secure", "update", "bank", "password", "confirm"]
+    url_lower=url.lower()
+    for word in suspicious_words:
+        if word in url_lower:
+            cnt+=1
+    return cnt
+
+def count_slashes(url):
+    cnt=0
+    for char in url:
+        if char == "/":
+            cnt+=1
+    return cnt
+
+def count_digits(url):
+    cnt=0
+    for char in url:
+        if char.isdigit():
+            cnt+=1
+    return cnt
+
+
+def extract_features(url):
+    features={
+        "url_length": url_length(url),
+        "dot_count": count_dots(url),
+        "dash_count": count_dashes(url),
+        "https": https_check(url),
+        "has_ip": has_ip(url),
+        "suspicious_words": count_suspicious_words(url),
+        "slash_count": count_slashes(url),
+        "digit_count": count_digits(url)
+    }
+    return features

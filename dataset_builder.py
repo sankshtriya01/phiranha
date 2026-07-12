@@ -2,6 +2,8 @@ import feature_extractor as fe
 import csv
 import os
 
+# Label convention: 1 = legitimate, 0 = phishing
+
 FILENAME = "dataset.csv"
 
 FIELDNAMES = [
@@ -37,7 +39,7 @@ def add_url_to_dataset(url, label):
 
 def add_url_interactively():
     url = input("Enter your URL: ")
-    label_input = input("Enter label (0 = safe, 1 = phishing): ")
+    label_input = input("Enter label (1 = legitimate, 0 = phishing): ")
 
     if label_input not in ("0", "1"):
         print("Enter a valid label.")

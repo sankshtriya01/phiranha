@@ -62,6 +62,21 @@ def count_digits(url):
             cnt+=1
     return cnt
 
+def suspicious_tld(url):
+    suspicious_tlds = [
+        "xyz", "top", "click", "tk", "ml",
+        "ga", "cf", "gq", "work", "loan",
+        "win", "download", "zip", "review"
+    ]
+
+    url = url.replace("https://", "").replace("http://", "")
+    domain= url.split("/")[0]
+    tld= domain.split(".")[-1].lower()
+
+    if tld in suspicious_tlds:
+        return 1
+    else:
+        return 0
 
 def extract_features(url):
     features={

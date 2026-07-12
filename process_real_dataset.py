@@ -3,6 +3,9 @@ import csv
 import os
 import pandas as pd
 
+# Label convention: 1 = legitimate, 0 = phishing
+# (Original PhiUSIIL dataset uses 1 = phishing, 0 = legitimate, so we flip it below)
+
 INPUT_FILENAME = "real_dataset/PhiUSIIL_Phishing_URL_Dataset.csv"
 OUTPUT_FILENAME = "processed_dataset.csv"
 
@@ -30,19 +33,21 @@ def process_dataset():
         reader = csv.DictReader(infile)
         writer = csv.DictWriter(outfile, fieldnames=FIELDNAMES)
 
-        if not file_exists:
-            writer.writeheader()
+        writer.writeheader()
 
         for row in reader:
             url = row["URL"]
-            label = row["label"]
+            raw_label = row["label"]
 
-            if label not in ("0", "1"):
+            if raw_label not in ("0", "1"):
                 skipped_count += 1
                 continue
 
+            # Flip: original 0 (phishing) -> 1, original 1 (legit) -> 0
+            label = int(raw_label)
+
             features = fe.extract_features(url)
-            features["label"] = int(label)
+            features["label"] = label
 
             writer.writerow(features)
             processed_count += 1
@@ -54,10 +59,6 @@ def process_dataset():
     print(data.head())
     print(data.shape)
     print(data["label"].value_counts())
-
-
-
-
 
 
 

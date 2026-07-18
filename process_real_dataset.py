@@ -18,6 +18,9 @@ FIELDNAMES = [
     "suspicious_words",
     "slash_count",
     "digit_count",
+    "suspicious_tld",
+    "uses_shortener",
+    "brand_name_count",
     "label"
 ]
 

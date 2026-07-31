@@ -1,4 +1,5 @@
 import pandas as pd
+import joblib
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (accuracy_score, confusion_matrix, precision_score, recall_score, f1_score)
@@ -19,6 +20,11 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 model = LogisticRegression(max_iter=1000)
 model.fit(X_train,y_train)
+
+joblib.dump(model, "url_model.pkl")
+joblib.dump(X.columns.tolist(), "url_features.pkl")
+
+print("Live URL model saved.")
 
 predictions = model.predict(X_test)
 accuracy = accuracy_score(y_test, predictions)
